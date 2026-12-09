@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mac’s Cafe · Full Menu · GET Statler prototype</title>
+  <link rel="preload" href="assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page page--menu" data-page="menu" data-restaurant-id="macs">
+<div class="device">
+<div class="screen">
+
+  <header class="app-header">
+    <a class="back-link" href="index.html">
+      <svg class="icon" width="6" height="10" viewBox="0 0 6 10" aria-hidden="true"><path d="M5 1 1 5l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Order
+    </a>
+    <p class="app-header__title">Full Menu</p>
+  </header>
+
+  <main>
+    <details class="about" open>
+      <summary class="about__summary">
+        <h1 class="restaurant-title">Mac's Cafe</h1>
+        <svg class="icon chevron" width="13" height="8" viewBox="0 0 13 8" aria-hidden="true"><path d="M1.5 6.5 6.5 1.5l5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <p class="about__text about__text--narrow">Located on the Ground Floor of Statler Hall.&nbsp; Mac's Cafe offers guests global and American cuisine in the heart of Cornell's vibrant campus! From flatbreads and deli sandwiches, to pasta, smoothies, and pizza. Everything is customizable, and each meal is prepared to order! In addition to our housemade fare, Mac's also offers select coffee &amp; espresso beverages from Starbucks!&nbsp; To stay on top of what's new at Terrace, follow us on Instagram @macs_terrace!</p>
+      <address class="address">
+        <svg class="icon" width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M6.5 0C2.91 0 0 2.86 0 6.4 0 10.76 6.5 16 6.5 16S13 10.76 13 6.4C13 2.86 10.09 0 6.5 0Z" fill="currentColor"/></svg>
+        <span>- 130 Statler Dr., Ithaca, NY 14853</span>
+      </address>
+    </details>
+
+    <button class="menu-setting menu-setting--pickup" type="button" aria-haspopup="listbox" data-pickup-select>
+      <strong>Pickup</strong><span class="menu-setting__for">for</span><strong data-pickup-label>ASAP (15 min)</strong>
+      <svg class="icon chevron" width="13" height="8" viewBox="0 0 13 8" aria-hidden="true"><path d="M1.5 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="menu-setting menu-setting--wait menu-setting--estimate" data-wait-for="macs" data-wait-type="estimate" data-wait-min="20" data-wait-max="30">
+      <span class="menu-setting__label"><strong>Est. Wait Time</strong><span class="menu-setting__for">for</span></span>
+      <details class="wait-select" data-wait-select>
+        <summary class="wait-select__toggle" aria-label="Estimated wait: 20-30 minutes. Report a different wait">
+          <span data-wait-label>20-30 minutes</span>
+          <svg class="icon chevron" width="13" height="8" viewBox="0 0 13 8" aria-hidden="true"><path d="M1.5 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="wait-select__menu" role="menu" aria-label="Estimated wait time">
+          <button class="wait-select__option" type="button" role="menuitemradio" aria-checked="false" data-wait-option="0-5">0-5 min<span class="wait-select__check" aria-hidden="true">✓</span></button>
+          <button class="wait-select__option" type="button" role="menuitemradio" aria-checked="false" data-wait-option="5-10">5-10 min<span class="wait-select__check" aria-hidden="true">✓</span></button>
+          <button class="wait-select__option" type="button" role="menuitemradio" aria-checked="true" data-wait-option="20-30">20-30 min<span class="wait-select__check" aria-hidden="true">✓</span></button>
+          <button class="wait-select__option" type="button" role="menuitemradio" aria-checked="false" data-wait-option="30+">30+ min<span class="wait-select__check" aria-hidden="true">✓</span></button>
+        </div>
+      </details>
+      <span class="updated updated--estimate" data-updated-label>Updated 3 mins. ago</span>
+    </div>
+
+    <h2 class="visually-hidden">Menu categories</h2>
+    <ul class="menu-list" data-station-list>
+      <li>
+        <div class="menu-row" data-station-id="smoothies" data-status="open">
+          <span class="menu-row__name">Smoothies</span>
+          <span class="menu-row__count" data-item-count>5</span>
+          <svg class="icon chevron" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </li>
+      <li>
+        <div class="menu-row" data-station-id="flatbreads" data-status="open">
+          <span class="menu-row__name">Flatbreads</span>
+          <span class="menu-row__count" data-item-count>8</span>
+          <svg class="icon chevron" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </li>
+      <li>
+        <div class="menu-row" data-station-id="pasta" data-status="open">
+          <span class="menu-row__name">Pasta</span>
+          <span class="menu-row__count" data-item-count>4</span>
+          <svg class="icon chevron" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </li>
+      <li>
+        <div class="menu-row" data-station-id="pizza" data-status="open">
+          <span class="menu-row__name">Pizza</span>
+          <span class="menu-row__count" data-item-count>3</span>
+          <svg class="icon chevron" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </li>
+      <li>
+        <div class="menu-row" data-station-id="sandwiches" data-status="open">
+          <span class="menu-row__name">Sandwiches</span>
+          <span class="menu-row__count" data-item-count>6</span>
+          <svg class="icon chevron" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </li>
+      <li>
+        <div class="menu-row" data-station-id="bakery" data-status="open">
+          <span class="menu-row__name">Bakery</span>
+          <span class="menu-row__count" data-item-count>6</span>
+          <svg class="icon chevron" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </li>
+      <li>
+        <div class="menu-row" data-station-id="sweets-snacks" data-status="open">
+          <span class="menu-row__name">Sweet, Snacks, and Chips</span>
+          <span class="menu-row__count" data-item-count>10</span>
+          <svg class="icon chevron" width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="demo-footer">
+    INFO 4125 prototype. Wait times, availability and community reports are simulated sample data, not live Cornell Dining information.
+  </footer>
+
+</div>
+</div>
+</body>
+</html>

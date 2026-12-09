@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Order · GET Statler prototype</title>
+  <meta name="description" content="INFO 4125 prototype of GET mobile ordering with wait times for Statler Hall dining.">
+  <link rel="preload" href="assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page page--order" data-page="order">
+<div class="device">
+<div class="screen">
+
+  <header class="app-header app-header--plain">
+    <h1 class="app-header__title">Order</h1>
+  </header>
+
+  <main>
+    <form class="search" role="search" data-restaurant-search>
+      <label class="visually-hidden" for="restaurant-search">Search for restaurants</label>
+      <svg class="icon search__icon" width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+        <circle cx="7.4" cy="7.4" r="6.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12.1 12.1 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <input class="search__input" id="restaurant-search" name="q" type="search"
+             placeholder="Search for restaurants" autocomplete="off">
+      <button class="search__clear" type="reset" aria-label="Clear search">
+        <svg class="icon" width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
+          <path d="M1 1l13 13M14 1 1 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+
+    <ul class="restaurant-list" data-restaurant-list>
+
+      <!-- Novicks Cafe -->
+      <li>
+        <article class="restaurant-card" data-restaurant-id="novicks" data-status="open">
+          <div class="restaurant-card__head">
+            <h2 class="restaurant-card__name">Novicks Cafe</h2>
+            <button class="icon-btn icon-btn--info" type="button" aria-label="About Novicks Cafe" data-action="info">
+              <svg class="icon" width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="currentColor"/><circle cx="13.5" cy="7.1" r="2.1" fill="#fff"/><rect x="11.6" y="10.6" width="3.8" height="10.7" rx="0.6" fill="#fff"/></svg>
+            </button>
+            <button class="icon-btn icon-btn--fav" type="button" aria-label="Favorite Novicks Cafe" aria-pressed="false" data-action="favorite">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.59 9.04 22.08 9.32 16.18 13.96 18.23 21.18 12 17 5.77 21.18 7.82 13.96 1.92 9.32 9.41 9.04Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="restaurant-card__meta">
+            <span class="restaurant-card__distance">0.13 mi</span>
+            <span class="restaurant-card__mode">Pickup</span>
+            <p class="wait-summary" data-wait-for="novicks" data-wait-type="live" data-wait-min="15" data-wait-max="20">
+              <span data-wait-label>Live Wait Time: 15-20 mins</span>
+              <span class="updated updated--live" data-updated-label>Updated now</span>
+            </p>
+          </div>
+          <div class="restaurant-card__actions">
+            <span class="status status--open" data-status-label>Open</span>
+            <a class="order-btn" role="link" aria-disabled="true" title="Menu not included in this prototype">Order Ahead Here</a>
+          </div>
+        </article>
+      </li>
+
+      <!-- The Terrace Restaurant -->
+      <li>
+        <article class="restaurant-card restaurant-card--photo" data-restaurant-id="terrace" data-status="open">
+          <a class="restaurant-card__photo" href="terrace.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/images/terrace.jpg" width="354" height="266"
+                 alt="" loading="lazy" decoding="async">
+          </a>
+          <div class="restaurant-card__head">
+            <h2 class="restaurant-card__name"><a href="terrace.html">The Terrace Restaurant</a></h2>
+            <button class="icon-btn icon-btn--info" type="button" aria-label="About The Terrace Restaurant" data-action="info">
+              <svg class="icon" width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="currentColor"/><circle cx="13.5" cy="7.1" r="2.1" fill="#fff"/><rect x="11.6" y="10.6" width="3.8" height="10.7" rx="0.6" fill="#fff"/></svg>
+            </button>
+            <button class="icon-btn icon-btn--fav" type="button" aria-label="Favorite The Terrace Restaurant" aria-pressed="false" data-action="favorite">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.59 9.04 22.08 9.32 16.18 13.96 18.23 21.18 12 17 5.77 21.18 7.82 13.96 1.92 9.32 9.41 9.04Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="restaurant-card__meta">
+            <span class="restaurant-card__distance">0.13 mi</span>
+            <span class="restaurant-card__mode">Pickup</span>
+            <p class="wait-summary" data-wait-for="terrace" data-wait-type="live" data-wait-min="20" data-wait-max="30">
+              <span data-wait-label>Live Wait Time: 20-30 mins</span>
+              <span class="updated updated--live" data-updated-label>Updated now</span>
+            </p>
+          </div>
+          <div class="restaurant-card__actions">
+            <span class="status status--open" data-status-label>Open</span>
+            <a class="order-btn" href="terrace.html">Order Ahead Here</a>
+          </div>
+        </article>
+      </li>
+
+      <!-- Mac's Cafe -->
+      <li>
+        <article class="restaurant-card restaurant-card--photo" data-restaurant-id="macs" data-status="open">
+          <a class="restaurant-card__photo" href="macs-cafe.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/images/macs-cafe.jpg" width="354" height="266"
+                 alt="" loading="lazy" decoding="async">
+          </a>
+          <div class="restaurant-card__head">
+            <h2 class="restaurant-card__name"><a href="macs-cafe.html">Mac’s Cafe</a></h2>
+            <button class="icon-btn icon-btn--info" type="button" aria-label="About Mac’s Cafe" data-action="info">
+              <svg class="icon" width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="currentColor"/><circle cx="13.5" cy="7.1" r="2.1" fill="#fff"/><rect x="11.6" y="10.6" width="3.8" height="10.7" rx="0.6" fill="#fff"/></svg>
+            </button>
+            <button class="icon-btn icon-btn--fav" type="button" aria-label="Favorite Mac’s Cafe" aria-pressed="false" data-action="favorite">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.59 9.04 22.08 9.32 16.18 13.96 18.23 21.18 12 17 5.77 21.18 7.82 13.96 1.92 9.32 9.41 9.04Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="restaurant-card__meta">
+            <span class="restaurant-card__distance">0.13 mi</span>
+            <span class="restaurant-card__mode">Pickup</span>
+            <p class="wait-summary" data-wait-for="macs" data-wait-type="estimate" data-wait-min="20" data-wait-max="30">
+              <span data-wait-label>Est. Wait Time: 20-30 mins</span>
+              <span class="updated updated--estimate" data-updated-label>Updated 3 mins. ago</span>
+            </p>
+          </div>
+          <div class="restaurant-card__actions">
+            <span class="status status--open" data-status-label>Open</span>
+            <a class="order-btn" href="macs-cafe.html">Order Ahead Here</a>
+          </div>
+        </article>
+      </li>
+
+      <!-- Mattin's Cafe -->
+      <li>
+        <article class="restaurant-card" data-restaurant-id="mattins" data-status="open">
+          <div class="restaurant-card__head">
+            <h2 class="restaurant-card__name">Mattin’s Cafe</h2>
+            <button class="icon-btn icon-btn--info" type="button" aria-label="About Mattin’s Cafe" data-action="info">
+              <svg class="icon" width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><circle cx="13.5" cy="13.5" r="13.5" fill="currentColor"/><circle cx="13.5" cy="7.1" r="2.1" fill="#fff"/><rect x="11.6" y="10.6" width="3.8" height="10.7" rx="0.6" fill="#fff"/></svg>
+            </button>
+            <button class="icon-btn icon-btn--fav" type="button" aria-label="Favorite Mattin’s Cafe" aria-pressed="false" data-action="favorite">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.59 9.04 22.08 9.32 16.18 13.96 18.23 21.18 12 17 5.77 21.18 7.82 13.96 1.92 9.32 9.41 9.04Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="restaurant-card__meta">
+            <span class="restaurant-card__distance">0.13 mi</span>
+            <span class="restaurant-card__mode">Pickup</span>
+            <p class="wait-summary" data-wait-for="mattins" data-wait-type="live" data-wait-min="20" data-wait-max="30">
+              <span data-wait-label>Live Wait Time: 20-30 mins</span>
+              <span class="updated updated--live" data-updated-label>Updated now</span>
+            </p>
+          </div>
+          <div class="restaurant-card__actions">
+            <span class="status status--open" data-status-label>Open</span>
+            <a class="order-btn" role="link" aria-disabled="true" title="Menu not included in this prototype">Order Ahead Here</a>
+          </div>
+        </article>
+      </li>
+
+    </ul>
+  </main>
+
+  <footer class="demo-footer">
+    INFO 4125 prototype. Wait times, availability and community reports are simulated sample data, not live Cornell Dining information.
+  </footer>
+
+</div>
+</div>
+</body>
+</html>

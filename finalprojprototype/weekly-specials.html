@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Weekly Specials · The Terrace · GET Statler prototype</title>
+  <link rel="preload" href="assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page page--specials" data-page="specials" data-restaurant-id="terrace">
+<div class="device">
+<div class="screen">
+
+  <header class="app-header">
+    <a class="back-link" href="terrace.html">
+      <svg class="icon" width="6" height="10" viewBox="0 0 6 10" aria-hidden="true"><path d="M5 1 1 5l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Full Menu
+    </a>
+    <p class="app-header__title">Weekly Specials</p>
+  </header>
+
+  <main>
+    <section class="place" aria-labelledby="place-name">
+      <h1 class="restaurant-title" id="place-name">The Terrace Restaurant</h1>
+      <address class="address">
+        <svg class="icon" width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M6.5 0C2.91 0 0 2.86 0 6.4 0 10.76 6.5 16 6.5 16S13 10.76 13 6.4C13 2.86 10.09 0 6.5 0Z" fill="currentColor"/></svg>
+        <span>130 Statler Dr., Ithaca, NY 14853</span>
+      </address>
+    </section>
+
+    <section aria-labelledby="specials-title">
+      <div class="section-head specials-head">
+        <h2 class="section-title" id="specials-title">This week’s specials</h2>
+        <span class="section-head__meta" data-specials-count>5 sample items</span>
+      </div>
+
+      <ul data-specials-list>
+        <li>
+          <article class="special" data-special-id="harvest-grain-bowl" data-station-id="salad">
+            <h3 class="special__name">Harvest grain bowl</h3>
+            <p class="special__desc">Roasted squash, quinoa &amp; maple dressing</p>
+            <p class="special__station">Salad Station</p>
+          </article>
+        </li>
+        <li>
+          <article class="special" data-special-id="chipotle-chicken-burrito" data-station-id="burrito">
+            <h3 class="special__name">Chipotle chicken burrito</h3>
+            <p class="special__desc">Chicken, cilantro rice &amp; black beans</p>
+            <p class="special__station">Burrito Station</p>
+          </article>
+        </li>
+        <li>
+          <article class="special" data-special-id="ginger-sesame-tofu" data-station-id="pho-teriyaki">
+            <h3 class="special__name">Ginger sesame tofu</h3>
+            <p class="special__desc">Crisp tofu, vegetables &amp; teriyaki noodles</p>
+            <p class="special__station">Pho &amp; Teriyaki Station</p>
+          </article>
+        </li>
+        <li>
+          <article class="special" data-special-id="lemon-herb-chicken-gyro" data-station-id="gyro">
+            <h3 class="special__name">Lemon herb chicken gyro</h3>
+            <p class="special__desc">Warm pita, cucumber &amp; tzatziki</p>
+            <p class="special__station">Gyro Station</p>
+          </article>
+        </li>
+        <li>
+          <article class="special" data-special-id="roasted-tomato-soup" data-station-id="hot-grab-go">
+            <h3 class="special__name">Roasted tomato soup</h3>
+            <p class="special__desc">Tomato &amp; basil with a bread roll</p>
+            <p class="special__station">Hot Grab &amp; Go Station</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="updates" aria-labelledby="updates-title">
+      <h2 class="section-title" id="updates-title">Updates &amp; community reports</h2>
+
+      <!-- Phase 2 prepends submitted reports here, newest first. -->
+      <ol class="report-list" data-report-list aria-live="polite">
+        <li>
+          <article class="report-entry" data-report-type="menu-update" data-sample="true">
+            <div class="report-entry__head">
+              <h3 class="report-entry__title">Menu update</h3>
+              <span class="report-entry__time"><time data-relative-time>1 hr ago</time> · sample</span>
+            </div>
+            <p class="report-entry__body">5 specials listed. A menu update does not confirm current availability or wait times.</p>
+          </article>
+        </li>
+      </ol>
+
+      <div class="updates__action">
+        <a class="btn btn--primary" href="report-special.html">Submit an update!</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    INFO 4125 prototype. Wait times, availability and community reports are simulated sample data, not live Cornell Dining information.
+  </footer>
+
+</div>
+</div>
+</body>
+</html>

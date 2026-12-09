@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Report a weekly special · The Terrace · GET Statler prototype</title>
+  <link rel="preload" href="assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body class="page page--report" data-page="report" data-restaurant-id="terrace">
+<div class="device">
+<div class="screen">
+
+  <header class="app-header">
+    <a class="back-link" href="weekly-specials.html">
+      <svg class="icon" width="6" height="10" viewBox="0 0 6 10" aria-hidden="true"><path d="M5 1 1 5l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Weekly Specials
+    </a>
+    <p class="app-header__title">Report</p>
+  </header>
+
+  <main>
+    <section class="place" aria-label="Restaurant">
+      <p class="restaurant-title">The Terrace Restaurant</p>
+      <address class="address">
+        <svg class="icon" width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M6.5 0C2.91 0 0 2.86 0 6.4 0 10.76 6.5 16 6.5 16S13 10.76 13 6.4C13 2.86 10.09 0 6.5 0Z" fill="currentColor"/></svg>
+        <span>130 Statler Dr., Ithaca, NY 14853</span>
+      </address>
+    </section>
+
+    <form class="report-form" id="report-form" data-report-form data-restaurant-id="terrace" aria-labelledby="report-title">
+      <h1 class="report-form__title" id="report-title">Report a weekly special</h1>
+      <p class="report-form__intro">Share availability and the wait at its station.</p>
+
+      <fieldset class="field field--first">
+        <legend class="field__head">Which special? <span class="field__hint">Select one</span></legend>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="radio" name="special" value="harvest-grain-bowl" data-station-id="salad" required>
+            <span>Harvest grain bowl</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="special" value="chipotle-chicken-burrito" data-station-id="burrito">
+            <span>Chipotle chicken burrito</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="special" value="ginger-sesame-tofu" data-station-id="pho-teriyaki">
+            <span>Ginger sesame tofu</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="special" value="lemon-herb-chicken-gyro" data-station-id="gyro">
+            <span>Lemon herb chicken gyro</span>
+          </label>
+          <label class="choice choice--wide">
+            <input type="radio" name="special" value="roasted-tomato-soup" data-station-id="hot-grab-go">
+            <span>Roasted tomato soup</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field__head">Availability</legend>
+        <div class="segments">
+          <label class="segment">
+            <input class="visually-hidden" type="radio" name="availability" value="available" required>
+            <span>Available</span>
+          </label>
+          <label class="segment">
+            <input class="visually-hidden" type="radio" name="availability" value="sold-out">
+            <span>Sold out</span>
+          </label>
+          <label class="segment">
+            <input class="visually-hidden" type="radio" name="availability" value="not-sure">
+            <span>Not sure</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="field__head" for="wait-minutes">Estimated wait time</label>
+        <div class="input-unit">
+          <input id="wait-minutes" name="waitMinutes" type="number" inputmode="numeric"
+                 min="0" max="120" step="1" placeholder="Enter estimated wait"
+                 aria-describedby="wait-unit" required>
+          <span class="input-unit__suffix" id="wait-unit">minutes</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field__head">
+          <label for="report-note">Note (optional)</label>
+          <span class="field__hint" data-char-count aria-hidden="true">0 / 200</span>
+        </div>
+        <textarea class="textarea" id="report-note" name="note" maxlength="200" rows="2"
+                  placeholder="e.g., Short line or a fresh batch coming soon"></textarea>
+      </div>
+
+      <button class="btn btn--primary btn--block report-form__submit" type="submit">Submit report</button>
+      <p class="form-status" role="status" data-form-status></p>
+    </form>
+  </main>
+
+  <footer class="demo-footer">
+    INFO 4125 prototype. Wait times, availability and community reports are simulated sample data, not live Cornell Dining information.
+  </footer>
+
+</div>
+</div>
+</body>
+</html>

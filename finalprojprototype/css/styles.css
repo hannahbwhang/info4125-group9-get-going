@@ -1,0 +1,853 @@
+/* ==========================================================================
+   GET Statler — INFO 4125 prototype
+   Shared stylesheet. Measurements come from the 402 × 874 design frames.
+
+   1. Fonts & design tokens
+   2. Base / reset
+   3. Device preview (desktop only)
+   4. App header (nav bar)
+   5. Shared pieces: icons, address, buttons, footer
+   6. Screen A — Order list
+   7. Screens B & C — Full menu (Terrace, Mac's)
+   8. Screen D — Weekly specials
+   9. Screen E — Report form
+   10. Utilities
+   ========================================================================== */
+
+/* 1. Fonts & design tokens ------------------------------------------------ */
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../assets/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Type */
+  --font-app: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-list: Helvetica, Arial, sans-serif; /* Order list cards */
+
+  /* Text colors */
+  --c-text: #080808;
+  --c-text-card: #202020;
+  --c-muted: #686868;
+  --c-faint: #878787;
+  --c-back: #292a2d;
+
+  /* Surfaces & lines */
+  --c-bg: #ffffff;
+  --c-header: #f7f7f7;
+  --c-field: #f7f7f7;
+  --c-search: #f1f1f1;
+  --c-pill: #ededed;
+  --c-line: #d0d0d4;
+  --c-line-card: #d2d2d2;
+  --c-line-menu: #dbdbdb;
+  --c-menu-selected: #f0f0f0;
+  --c-chevron: #c5c5c5;
+  --c-icon: #686868;
+
+  /* Accents */
+  --c-blue: #356bff;
+  --c-blue-pressed: #2456e6;
+  --c-blue-tint: #edf2ff;
+  --c-live: #179a43;        /* "Updated now" */
+  --c-report: #17863c;      /* community report timestamp */
+  --c-open: #549d26;        /* "Open" */
+  --c-order-pill: #c8e3bd;  /* "Order Ahead Here" */
+  --c-estimate: #e1c65d;    /* "Updated 3 mins. ago" (estimated, older data) */
+  --c-closed: #ff0000;
+  --c-closed-dark: #950000;
+
+  /* Layout */
+  --gutter: 16px;            /* content inset on menu, specials, report */
+  --gutter-list: 24px;       /* content inset on the Order list */
+  --nav-h: 46px;
+  --status-h: 0px;           /* becomes 54px inside the desktop device preview */
+  --radius-field: 5px;
+  --hairline: 0.5px;
+}
+
+/* 2. Base / reset --------------------------------------------------------- */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-app);
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--c-blue);
+  outline-offset: 2px;
+}
+
+/* 3. Device preview (desktop only) ---------------------------------------
+   On phones the site fills the screen. On wider screens it is shown at
+   the design's 402 px width inside a simple phone outline, with a
+   decorative status bar matching the mockups. */
+
+.device { background: var(--c-bg); min-height: 100vh; }
+.screen { min-height: 100vh; display: flex; flex-direction: column; }
+.screen > main { flex: 1 0 auto; }
+
+@media (min-width: 600px) {
+  :root { --status-h: 54px; }
+
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+    background: #e6e7ea;
+  }
+
+  .device {
+    width: 426px;                         /* 402 px screen + 12 px bezel each side */
+    height: min(898px, calc(100vh - 56px));
+    min-height: 0;
+    border: 12px solid #1c1c1e;
+    border-radius: 58px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(20, 22, 30, 0.18);
+  }
+
+  .screen {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+
+  /* Decorative iOS status bar (time, Dynamic Island, signal, battery). */
+  .screen::before {
+    content: "";
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    flex: 0 0 var(--status-h);
+    height: var(--status-h);
+    background: url("../assets/images/status-bar.svg") no-repeat 0 0 / 402px 54px,
+                var(--status-bg, var(--c-bg));
+  }
+}
+
+/* Pages with a grey nav bar also tint the status-bar area, as in the designs. */
+.page--menu,
+.page--specials { --status-bg: var(--c-header); }
+
+/* 4. App header (nav bar) ------------------------------------------------- */
+
+.app-header {
+  position: sticky;
+  top: var(--status-h);
+  z-index: 20;
+  height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  padding-top: calc(3px + env(safe-area-inset-top, 0px));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: var(--c-header);
+  border-bottom: var(--hairline) solid var(--c-line);
+}
+
+.app-header__title {
+  grid-column: 2;
+  font-size: 20.5px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+.back-link {
+  grid-column: 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 8px 0 11px;
+  font-size: 15.75px;
+  line-height: 20px;
+  color: var(--c-back);
+  white-space: nowrap;
+}
+.back-link svg { flex: none; }
+
+/* The Order list has a plain white title bar with no back link. */
+.app-header--plain {
+  position: static;
+  background: var(--c-bg);
+  border-bottom: 0;
+}
+.app-header--plain .app-header__title {
+  font-size: 22px;
+  line-height: 26px;
+}
+
+/* 5. Shared pieces -------------------------------------------------------- */
+
+.icon { display: block; flex: none; }
+
+.chevron { color: var(--c-chevron); }
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 700;
+  font-style: normal;
+}
+.address .icon { margin-top: 0.75px; color: var(--c-blue); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius-field);
+  font-size: 15.75px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+.btn--primary { background: var(--c-blue); color: #fff; }
+.btn--primary:hover { background: var(--c-blue-pressed); }
+.btn--block { display: flex; width: 100%; }
+
+.demo-footer {
+  padding: 28px 24px 32px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--c-faint);
+  text-align: center;
+}
+
+/* 6. Screen A — Order list ------------------------------------------------ */
+
+.search {
+  position: relative;
+  margin: 8.5px var(--gutter-list) 0;
+  height: 44px;
+  font-family: var(--font-list);
+}
+
+.search__input {
+  width: 100%;
+  height: 100%;
+  padding: 0 52px 0 57px;
+  border: 1px solid var(--c-line-card);
+  border-radius: 5px;
+  background: var(--c-search);
+  font-size: 17px;
+  color: var(--c-text-card);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search__input::placeholder { color: var(--c-muted); opacity: 1; }
+.search__input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+.search__icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--c-icon);
+  pointer-events: none;
+}
+
+.search__clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--c-chevron);
+}
+
+.restaurant-list { font-family: var(--font-list); }
+
+.restaurant-card {
+  position: relative;
+  padding: 26.5px var(--gutter-list) 34px;
+  color: var(--c-text-card);
+}
+.restaurant-card--photo { padding-top: 40px; }
+
+/* Divider: inset 15 px, a little wider than the content, as drawn. */
+.restaurant-card::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  background: var(--c-line-card);
+}
+
+.restaurant-card__photo {
+  display: block;
+  margin-bottom: 8px;
+}
+.restaurant-card__photo img {
+  width: 100%;
+  aspect-ratio: 354 / 266;
+  object-fit: cover;
+}
+
+.restaurant-card__head {
+  display: flex;
+  align-items: center;
+  height: 27px;
+  padding-right: 2.5px;
+}
+
+.restaurant-card__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.restaurant-card__name a:hover { text-decoration: underline; }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--c-icon);
+}
+.icon-btn--info { width: 27px; height: 27px; border-radius: 50%; }
+.icon-btn--fav  { width: 24px; height: 27px; margin-left: 20.5px; }
+
+.restaurant-card__meta {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding-right: 4.5px;
+  font-size: 12px;
+  line-height: 14px;
+}
+.restaurant-card__distance { color: var(--c-muted); width: 61px; }
+.restaurant-card__mode { flex: 1; }
+
+.wait-summary { text-align: right; color: #000; }
+
+.updated {
+  display: block;
+  font-family: var(--font-app);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 400;
+}
+.wait-summary .updated { margin-top: 2.7px; }
+
+.updated--live { color: var(--c-live); }
+.updated--estimate { color: var(--c-estimate); }
+
+.restaurant-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 15.5px;
+  margin-top: 13.3px;
+}
+
+.status {
+  font-size: 11.5px;
+  line-height: 14px;
+  font-weight: 700;
+}
+.status--open { color: var(--c-open); }
+.status--closed { color: var(--c-closed-dark); }
+
+.order-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 124px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--c-order-pill);
+  font-size: 12px;
+  color: var(--c-text-card);
+}
+.order-btn:hover { background: #b9dbab; }
+.order-btn[aria-disabled="true"] { cursor: default; }
+.order-btn[aria-disabled="true"]:hover { background: var(--c-order-pill); }
+
+/* 7. Screens B & C — Full menu ------------------------------------------- */
+
+.about {
+  padding: 25.25px 24px 11.25px var(--gutter);
+  border-bottom: var(--hairline) solid var(--c-line);
+}
+
+.about__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+.about__summary::-webkit-details-marker { display: none; }
+.about__summary .chevron { transition: transform 160ms ease; }
+.about:not([open]) .about__summary .chevron { transform: rotate(180deg); }
+
+.restaurant-title {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.about__text {
+  margin-top: 2.7px;
+  max-width: 354px;          /* reproduces the design's line breaks */
+  font-size: 12.2px;
+  line-height: 18px;
+}
+.about__text--narrow { max-width: 340px; }  /* Mac's text box is narrower in the design */
+
+.about .address { margin-top: 12.5px; }
+
+.menu-setting {
+  display: flex;
+  align-items: center;
+  padding: 0 24px 0 var(--gutter);
+  border-bottom: var(--hairline) solid var(--c-line);
+  font-size: 15.75px;
+  line-height: 20px;
+}
+
+.menu-setting--pickup {
+  width: 100%;
+  height: 44.5px;
+  text-align: left;
+}
+.menu-setting--pickup .chevron { margin-left: auto; }
+
+.menu-setting--wait {
+  min-height: 47.5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;          /* on narrow phones the timestamp moves to its own line */
+  row-gap: 4px;
+}
+.menu-setting__label { white-space: nowrap; }
+.menu-setting--estimate { padding-right: 13.5px; }
+
+.menu-setting strong { font-weight: 700; }
+.menu-setting__for { margin: 0 7px 0 10px; font-weight: 400; }
+.menu-setting--wait .menu-setting__for { margin: 0 2px 0 4px; }
+
+.menu-setting .updated { margin-left: auto; padding-left: 12px; white-space: nowrap; }
+
+/* Wait-time selector: a native <details> so it opens without JavaScript.
+   Phase 2 adds the selection logic to the menuitemradio buttons. */
+.wait-select { position: relative; }
+
+.wait-select__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+  height: 27px;
+  padding: 0 6px 0 2.5px;
+  border-radius: 10px;
+  background: var(--c-pill);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+.wait-select__toggle::-webkit-details-marker { display: none; }
+
+.wait-select__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  width: 164px;
+  padding: 9px 0 7px;
+  border: 1px solid var(--c-line-menu);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.wait-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 15px 0 15px;
+  font-size: 15.5px;
+  line-height: 20px;
+  color: #090909;
+  text-align: left;
+}
+.wait-select__option:hover { background: #f7f7f7; }
+.wait-select__option[aria-checked="true"] {
+  background: var(--c-menu-selected);
+  font-weight: 700;
+}
+.wait-select__check { visibility: hidden; font-size: 20px; font-weight: 400; color: #1f1f1f; }
+.wait-select__option[aria-checked="true"] .wait-select__check { visibility: visible; }
+
+/* Station / category list */
+.menu-list { padding-top: 9px; }
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  min-height: 44.75px;
+  padding: 0 23.75px 0 var(--gutter);
+  border-bottom: var(--hairline) solid var(--c-line);
+  font-size: 15.5px;
+  line-height: 20px;
+}
+a.menu-row:hover { background: #fafafa; }
+
+.menu-row__name { flex: 1; min-width: 0; }
+
+.menu-row__count {
+  margin-right: 9.5px;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-row--closed { padding-right: 17px; }
+.menu-row--closed .menu-row__name { color: var(--c-closed); }
+
+.closure {
+  text-align: right;
+  padding-top: 1px;
+}
+.closure__label {
+  display: block;
+  font-size: 12.75px;
+  line-height: 15px;
+  color: var(--c-closed-dark);
+}
+.closure__time {
+  display: block;
+  font-size: 8px;
+  line-height: 10px;
+  color: var(--c-faint);
+}
+
+/* 8. Screen D — Weekly specials ------------------------------------------ */
+
+.place {
+  padding: 17.25px var(--gutter) 0;
+}
+.place .address { margin-top: 7px; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.section-head__meta {
+  font-size: 13.75px;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+
+.specials-head {
+  align-items: center;
+  margin-top: 33.9px;
+  padding: 0 var(--gutter) 10.7px;
+  border-bottom: var(--hairline) solid var(--c-line);
+}
+
+.special {
+  padding: 12.9px var(--gutter) 10.7px;
+  border-bottom: var(--hairline) solid var(--c-line);
+}
+.special__name {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.special__desc {
+  margin-top: 4.75px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.special__station {
+  margin-top: 3.65px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--c-muted);
+}
+
+.updates {
+  padding: 19px var(--gutter) 0;
+}
+
+.report-list { margin-top: 9.4px; }
+
+.report-entry__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.report-entry__title {
+  font-size: 15.75px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.report-entry__time {
+  font-size: 11.75px;
+  color: var(--c-report);
+  white-space: nowrap;
+}
+.report-entry__body {
+  margin-top: 5.75px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.updates__action {
+  display: flex;
+  justify-content: center;
+  margin-top: 21.75px;
+}
+.updates__action .btn { width: 217px; }
+
+/* 9. Screen E — Report form ---------------------------------------------- */
+
+.page--report .place {
+  padding-top: 16.25px;
+  padding-bottom: 10.3px;
+  border-bottom: var(--hairline) solid var(--c-line);
+}
+
+.page--report .place .address { margin-top: 6px; }
+
+.report-form {
+  padding: 17.3px var(--gutter) 0;
+}
+
+.report-form__title {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+}
+.report-form__intro {
+  margin-top: 7.2px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--c-muted);
+}
+
+.field {
+  margin: 17.65px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.field--first { margin-top: 15.4px; }
+
+.field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 17px;
+  margin-bottom: 9.6px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 700;
+}
+/* <legend> needs float + width to sit in a flex row reliably. */
+legend.field__head { float: left; width: 100%; }
+legend.field__head + * { clear: both; }
+
+.field__hint {
+  font-size: 11.75px;
+  font-weight: 400;
+  color: var(--c-muted);
+}
+
+/* Which special? — radio cards */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 6px 12px 6px 10px;
+  border: var(--hairline) solid var(--c-line);
+  border-radius: var(--radius-field);
+  background: var(--c-field);
+  font-size: 14px;
+  line-height: 17.75px;
+  cursor: pointer;
+}
+.choice--wide { grid-column: 1 / -1; }
+
+.choice input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  background: #fff;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.choice input:checked {
+  border: 5px solid var(--c-blue);
+}
+.choice:has(input:checked) {
+  border-color: var(--c-blue);
+  background: var(--c-blue-tint);
+}
+
+/* Availability — segmented choices */
+.segments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.segment {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border: var(--hairline) solid var(--c-line);
+  border-radius: var(--radius-field);
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.segment:has(input:checked) {
+  border: 1px solid var(--c-blue);
+  background: var(--c-blue-tint);
+  color: var(--c-blue);
+  font-weight: 700;
+}
+.segment:has(input:focus-visible) {
+  outline: 2px solid var(--c-blue);
+  outline-offset: 2px;
+}
+
+/* Estimated wait — number input with unit suffix */
+.input-unit {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 13.5px 0 12px;
+  border: var(--hairline) solid var(--c-line);
+  border-radius: var(--radius-field);
+  background: var(--c-field);
+}
+.input-unit:focus-within { border-color: var(--c-blue); }
+
+.input-unit input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15.75px;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.input-unit input::-webkit-outer-spin-button,
+.input-unit input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.input-unit input::placeholder { color: var(--c-muted); opacity: 1; }
+
+.input-unit__suffix {
+  font-size: 13.5px;
+  color: var(--c-muted);
+}
+
+/* Note */
+.textarea {
+  display: block;
+  width: 100%;
+  height: 60px;
+  padding: 11.75px 12px;
+  border: var(--hairline) solid var(--c-line);
+  border-radius: var(--radius-field);
+  background: var(--c-field);
+  font-size: 14px;
+  line-height: 18px;
+  resize: none;
+}
+.textarea::placeholder { color: var(--c-muted); opacity: 1; }
+.textarea:focus { outline: none; border-color: var(--c-blue); }
+
+.report-form__submit { margin-top: 16px; }
+
+/* Phase 2: success / error message slot (hidden until used). */
+.form-status {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.form-status:empty { display: none; }
+
+/* 10. Utilities ----------------------------------------------------------- */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
